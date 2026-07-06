@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bobby — The AI account manager for agencies | bobbyjump.com</title>
+<meta name="description" content="Bobby runs your client reporting, research, and competitive monitoring — with per-client memory, brand kits, and a portal your clients will love. Teach it once, it delivers forever.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234f7cff'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='Arial,sans-serif' font-size='20' font-weight='900' fill='white'%3EB%3C/text%3E%3C/svg%3E">
+<meta property="og:title" content="Bobby — The AI account manager for agencies">
+<meta property="og:description" content="Client reporting, research, and competitive monitoring — with per-client memory, brand kits, and a client portal. Teach it once, it delivers forever.">
+<meta property="og:url" content="https://bobbyjump.com">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://bobbyjump.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..850&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a1120;
+    --bg-2: #101a30;
+    --card: #131e38;
+    --blue: #4f7cff;
+    --blue-soft: rgba(79,124,255,0.14);
+    --blue-border: rgba(79,124,255,0.45);
+    --gold: #ffc555;
+    --mint: #59e0a8;
+    --text: #eef1f8;
+    --dim: #93a0bd;
+    --border: rgba(160,185,255,0.1);
+    --r: 16px;
+    --ease: cubic-bezier(0.25, 0.8, 0.35, 1);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg); color: var(--text);
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    line-height: 1.6; -webkit-font-smoothing: antialiased;
+  }
+  .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+  a { color: inherit; text-decoration: none; }
+  ::selection { background: rgba(79,124,255,0.4); }
+
+  /* ---------- Nav ---------- */
+  header {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(10,17,32,0.85); backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav { display:flex; align-items:center; justify-content:space-between; height: 66px; }
+  .logo { font-size: 21px; font-weight: 800; letter-spacing: -0.5px; display:flex; align-items:center; gap: 10px; }
+  .logo-mark {
+    width: 32px; height: 32px; border-radius: 10px;
+    background: linear-gradient(135deg, var(--blue), #7aa0ff 60%, var(--gold));
+    display:inline-flex; align-items:center; justify-content:center;
+    font-size: 16px; font-weight: 900; color: #fff;
+    box-shadow: 0 3px 14px rgba(79,124,255,0.45);
+  }
+  .nav-links { display:flex; gap: 28px; font-size: 14px; color: var(--dim); font-weight: 500; }
+  .nav-links a:hover { color: var(--text); }
+  .btn {
+    display:inline-block; padding: 11px 22px; border-radius: 11px;
+    font-size: 14.5px; font-weight: 650; transition: all .18s var(--ease);
+    border: 1px solid transparent; cursor: pointer;
+  }
+  .btn-primary { background: var(--blue); color: #fff; }
+  .btn-primary:hover { background: #6089ff; transform: translateY(-1px); box-shadow: 0 8px 24px -8px rgba(79,124,255,0.6); }
+  .btn-ghost { border-color: var(--border); color: var(--text); }
+  .btn-ghost:hover { border-color: var(--blue-border); background: var(--blue-soft); }
+  .btn-lg { padding: 15px 32px; font-size: 16px; border-radius: 13px; }
+
+  /* ---------- Hero ---------- */
+  .hero { padding: 92px 0 70px; position: relative; overflow: hidden; }
+  .hero::before {
+    content: ""; position: absolute; inset: -30% -10% auto; height: 640px;
+    background: radial-gradient(ellipse at 30% 0%, rgba(79,124,255,0.18), transparent 60%),
+                radial-gradient(ellipse at 75% 10%, rgba(255,197,85,0.07), transparent 55%);
+    pointer-events: none;
+  }
+  .hero-grid { display:grid; grid-template-columns: 1.05fr 1fr; gap: 60px; align-items: center; position: relative; }
+  @media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr; } }
+  .badge {
+    display:inline-flex; align-items:center; gap: 8px; padding: 6px 16px; border-radius: 999px;
+    border: 1px solid var(--border); background: var(--blue-soft);
+    color: #b9caff; font-size: 13px; font-weight: 600; margin-bottom: 26px;
+  }
+  h1 {
+    font-size: clamp(40px, 5.6vw, 62px); font-weight: 820;
+    letter-spacing: -2.2px; line-height: 1.04; margin-bottom: 22px;
+  }
+  h1 .gold { color: var(--gold); }
+  .hero-sub { font-size: 18px; color: var(--dim); max-width: 520px; margin-bottom: 36px; }
+  .hero-sub strong { color: #c6d4ff; font-weight: 600; }
+  .hero-actions { display:flex; gap: 13px; flex-wrap: wrap; }
+  .hero-note { margin-top: 16px; font-size: 13px; color: var(--dim); }
+
+  /* Product mock */
+  .mock {
+    background: var(--card); border: 1px solid var(--border); border-radius: 20px;
+    padding: 22px; box-shadow: 0 50px 100px -40px rgba(0,10,40,0.9), 0 0 0 1px rgba(160,185,255,0.04);
+  }
+  .mock .bar { display:flex; gap: 7px; margin-bottom: 16px; }
+  .mock .dot { width: 10px; height: 10px; border-radius: 50%; background: #2b3a5e; }
+  .mock-job {
+    border: 1px solid var(--border); border-radius: 13px; padding: 14px 16px; margin-bottom: 11px;
+    background: var(--bg-2);
+  }
+  .mock-job .jt { font-size: 13.5px; font-weight: 650; margin-bottom: 6px; display:flex; justify-content: space-between; gap: 8px; align-items:center; }
+  .pill { font-size: 10.5px; font-weight: 750; padding: 3px 10px; border-radius: 999px; letter-spacing: .3px; white-space: nowrap; }
+  .pill.done { background: rgba(89,224,168,0.13); color: var(--mint); }
+  .pill.live { background: var(--blue-soft); color: #b9caff; }
+  .mock-job .jm { font-size: 12px; color: var(--dim); }
+  .mock-file {
+    display:inline-flex; align-items:center; gap: 9px; margin-top: 10px; padding: 8px 13px;
+    border: 1px solid var(--blue-border); border-radius: 9px; background: var(--blue-soft);
+    font-size: 12px; font-weight: 600; color: #c6d4ff;
+  }
+  .mock-file .fx {
+    background: var(--blue); color:#fff; font-size: 8.5px; font-weight: 800;
+    padding: 4px 6px; border-radius: 5px; letter-spacing: .4px;
+  }
+
+  /* ---------- Sections ---------- */
+  section { padding: 84px 0; }
+  .kicker {
+    color: var(--gold); font-size: 12.5px; font-weight: 750;
+    text-transform: uppercase; letter-spacing: 2.2px; margin-bottom: 14px;
+  }
+  h2 { font-size: clamp(28px, 4vw, 42px); font-weight: 800; letter-spacing: -1.2px; line-height: 1.1; margin-bottom: 14px; }
+  h2 .gold { color: var(--gold); }
+  .section-sub { color: var(--dim); font-size: 16.5px; max-width: 560px; }
+  .center { text-align: center; }
+  .center .section-sub { margin: 0 auto; }
+
+  /* How it works */
+  .steps { display:grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px; margin-top: 50px; }
+  .step {
+    background: var(--card); border: 1px solid var(--border); border-radius: var(--r); padding: 30px 26px;
+    transition: all .2s var(--ease);
+  }
+  .step:hover { border-color: var(--blue-border); transform: translateY(-3px); }
+  .step .num { font-size: 12px; font-weight: 800; color: var(--gold); letter-spacing: 1.6px; margin-bottom: 14px; }
+  .step h3 { font-size: 17.5px; font-weight: 720; margin-bottom: 8px; letter-spacing: -0.3px; }
+  .step p { font-size: 14px; color: var(--dim); }
+
+  /* Feature grid */
+  .grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; margin-top: 50px; }
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: var(--r); padding: 28px;
+    transition: all .2s var(--ease);
+  }
+  .card:hover { border-color: var(--blue-border); transform: translateY(-3px); }
+  .card .icon {
+    width: 42px; height: 42px; border-radius: 11px; margin-bottom: 16px;
+    background: var(--blue-soft); display:flex; align-items:center; justify-content:center; font-size: 19px;
+  }
+  .card h3 { font-size: 17px; font-weight: 720; margin-bottom: 8px; letter-spacing: -0.3px; }
+  .card p { font-size: 14px; color: var(--dim); }
+
+  /* Math strip */
+  .math {
+    display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; margin-top: 50px;
+  }
+  .stat {
+    text-align:center; padding: 34px 20px; border-radius: var(--r);
+    background: var(--card); border: 1px solid var(--border);
+  }
+  .stat .big { font-size: 38px; font-weight: 820; letter-spacing: -1.5px; margin-bottom: 6px; }
+  .stat .big.gold { color: var(--gold); }
+  .stat .big.blue { color: #7aa0ff; }
+  .stat .big.mint { color: var(--mint); }
+  .stat .lbl { font-size: 13px; color: var(--dim); }
+
+  /* CTA */
+  .cta-band {
+    text-align:center; padding: 76px 32px; border-radius: 26px;
+    background: linear-gradient(155deg, rgba(79,124,255,0.22), rgba(255,197,85,0.06));
+    border: 1px solid var(--blue-border); position: relative; overflow: hidden;
+  }
+  .cta-band h2 { margin-bottom: 12px; }
+  .cta-band p { color: #b9caff; margin-bottom: 30px; font-size: 16px; }
+
+  footer { border-top: 1px solid var(--border); padding: 44px 0; margin-top: 30px; }
+  .foot { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap: 16px; font-size: 13px; color: var(--dim); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <a class="logo" href="#"><span class="logo-mark">B</span>Bobby</a>
+    <nav class="nav-links">
+      <a href="#how">How it works</a>
+      <a href="#features">Features</a>
+      <a href="#math">The math</a>
+    </nav>
+    <div style="display:flex; gap:10px">
+      <a class="btn btn-primary" href="#cta">Hire Bobby</a>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <span class="badge">🤝 Built for marketing agencies</span>
+      <h1>The account manager you don't have to <span class="gold">hire.</span></h1>
+      <p class="hero-sub">Bobby handles the client work that eats your week — <strong>reporting, research, competitive monitoring</strong> — with per-client memory, your client's brand on every deliverable, and a portal clients can use themselves.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary btn-lg" href="#cta">Hire Bobby</a>
+        <a class="btn btn-ghost btn-lg" href="#how">See how it works</a>
+      </div>
+      <p class="hero-note">Teach it a playbook once · it delivers every week, forever</p>
+    </div>
+
+    <div class="mock">
+      <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+      <div class="mock-job">
+        <div class="jt">Weekly performance report — Meridian Co <span class="pill done">delivered</span></div>
+        <div class="jm">Compared vs. last week from memory · branded in client colors</div>
+        <div class="mock-file"><span class="fx">PDF</span> meridian_weekly_2026-07-06.pdf</div>
+      </div>
+      <div class="mock-job">
+        <div class="jt">Competitor price watch — Harbor Legal <span class="pill live">running</span></div>
+        <div class="jm">Diffing 4 competitor sites against last Tuesday's snapshot…</div>
+      </div>
+      <div class="mock-job">
+        <div class="jt">Content research — Fernwood Studio <span class="pill done">delivered</span></div>
+        <div class="jm">Client created this playbook themselves via their portal</div>
+        <div class="mock-file"><span class="fx">XLSX</span> fernwood_content_angles.xlsx</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="container">
+    <div class="center">
+      <div class="kicker">How it works</div>
+      <h2>Teach it once. <span class="gold">It delivers forever.</span></h2>
+      <p class="section-sub">Bobby works the way your agency already thinks: clients, SOPs, and deliverables.</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="num">STEP 01</div>
+        <h3>Set up a client workspace</h3>
+        <p>Name, brand colors, tone of voice, house rules. Bobby keeps separate memory per client and applies the brand kit to everything it produces.</p>
+      </div>
+      <div class="step">
+        <div class="num">STEP 02</div>
+        <h3>Teach it a playbook</h3>
+        <p>Describe the SOP in plain language — "every Monday, pull the numbers, compare to last week, deliver the branded report." Set a schedule or run on demand.</p>
+      </div>
+      <div class="step">
+        <div class="num">STEP 03</div>
+        <h3>Collect the deliverables</h3>
+        <p>Finished spreadsheets, reports, and briefs land automatically — for you, and on a branded portal your clients check themselves.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="container">
+    <div class="center">
+      <div class="kicker">What Bobby does</div>
+      <h2>Real deliverables, <span class="gold">not chat.</span></h2>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <div class="icon">📁</div>
+        <h3>Client workspaces</h3>
+        <p>Separate memory, playbooks, and deliverables per client. Bobby learns each client's quirks and never mixes them up.</p>
+      </div>
+      <div class="card">
+        <div class="icon">🎨</div>
+        <h3>Brand kits</h3>
+        <p>Colors, fonts, and tone stored once, applied to every deliverable. Work that looks like the client's own team made it.</p>
+      </div>
+      <div class="card">
+        <div class="icon">📋</div>
+        <h3>Playbooks &amp; schedules</h3>
+        <p>Your SOPs, executed reliably — weekly reports, monthly audits, recurring research. Cron-precise, memory-aware.</p>
+      </div>
+      <div class="card">
+        <div class="icon">👀</div>
+        <h3>Watchers</h3>
+        <p>Bobby monitors competitors, pricing, and industry moves — and leads with what <em>changed</em> since last time, not a rehash.</p>
+      </div>
+      <div class="card">
+        <div class="icon">🔗</div>
+        <h3>Client portal</h3>
+        <p>Each client gets a branded page: their playbooks, their deliverables, live status. They can even create playbooks themselves.</p>
+      </div>
+      <div class="card">
+        <div class="icon">✅</div>
+        <h3>Approval gates</h3>
+        <p>Anything outward-facing — emails, calendar invites — waits for your explicit sign-off. Autonomous, never unsupervised.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- THE MATH -->
+<section id="math">
+  <div class="container">
+    <div class="center">
+      <div class="kicker">The math</div>
+      <h2>Account management is your margin killer. <span class="gold">Bobby is the fix.</span></h2>
+      <p class="section-sub">The reporting-and-research layer of client service, at software cost instead of salary cost.</p>
+    </div>
+    <div class="math">
+      <div class="stat"><div class="big gold">8–12 hrs</div><div class="lbl">of reporting &amp; research per client, per month, off your team's plate</div></div>
+      <div class="stat"><div class="big blue">Every client</div><div class="lbl">gets weekly-cadence attention — even the small retainers</div></div>
+      <div class="stat"><div class="big mint">Zero ramp</div><div class="lbl">Bobby learns the account from day one and never forgets, never churns</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <div class="container">
+    <div class="cta-band">
+      <h2>Make the easiest hire of the <span class="gold">quarter.</span></h2>
+      <p>Bobby joins your agency today. First playbook running in ten minutes.</p>
+      <a class="btn btn-primary btn-lg" href="mailto:paddy@roitips.com?subject=Hire%20Bobby">Hire Bobby</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container foot">
+    <a class="logo" style="font-size:17px" href="#"><span class="logo-mark" style="width:26px;height:26px;font-size:13px">B</span>Bobby</a>
+    <span>© 2026 bobbyjump.com — the AI account manager for agencies</span>
+  </div>
+</footer>
+
+</body>
+</html>
